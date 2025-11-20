@@ -18,8 +18,9 @@ export default async function AboutPage() {
                             src={urlForImage(data.heroImage).url()}
                             alt="About Hero"
                             fill
-                            className="object-cover"
+                            className="object-cover opacity-0 animate-fade-in"
                             priority
+                            onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
                         />
                     ) : (
                         <div className="w-full h-full bg-gray-800" />
@@ -60,7 +61,8 @@ export default async function AboutPage() {
                                 src={urlForImage(data.storyImage).url()}
                                 alt="Story Image"
                                 fill
-                                className="object-cover"
+                                className="object-cover opacity-0 transition-opacity duration-500"
+                                onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
                             />
                         ) : (
                             <div className="w-full h-full flex items-center justify-center text-gray-400 bg-gray-200">
@@ -77,7 +79,7 @@ export default async function AboutPage() {
                     <h2 className="text-3xl font-serif font-bold mb-12 text-center">I Nostri Valori</h2>
                     <div className="flex flex-wrap justify-center gap-8">
                         {data?.values?.map((value: any, index: number) => (
-                            <div key={index} className="bg-white p-8 rounded-lg shadow-sm text-center w-full md:w-[calc(33.333%-2rem)] min-w-[280px]">
+                            <div key={index} className="bg-white p-8 rounded-lg shadow-sm text-center flex-1 min-w-[280px] max-w-[350px]">
                                 <div className="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold">
                                     {value.icon || value.title?.charAt(0) || (index + 1)}
                                 </div>

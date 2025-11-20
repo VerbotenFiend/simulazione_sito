@@ -54,8 +54,8 @@ export default async function Home() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {products.length > 0 ? (
-            products.map((product: any) => (
-              <ProductCard key={product.slug.current} product={product} />
+            products.map((product: any, index: number) => (
+              <ProductCard key={product.slug.current} product={product} priority={index < 4} />
             ))
           ) : (
             <div className="col-span-full text-center py-20 bg-gray-50 rounded-lg">

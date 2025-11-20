@@ -10,9 +10,10 @@ interface ProductProps {
         images?: any[];
         categories?: { title: string }[];
     };
+    priority?: boolean;
 }
 
-export default function ProductCard({ product }: ProductProps) {
+export default function ProductCard({ product, priority = false }: ProductProps) {
     return (
         <Link href={`/collezione/${product.slug.current}`} className="group block">
             <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 mb-4">
@@ -21,8 +22,10 @@ export default function ProductCard({ product }: ProductProps) {
                         src={urlForImage(product.images[0]).url()}
                         alt={product.name}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-0 transition-opacity duration-500"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        priority={priority}
+                        onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-400">

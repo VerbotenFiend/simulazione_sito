@@ -2,17 +2,11 @@ import { client } from "@/sanity/lib/client";
 import ProductCard from "@/components/product/ProductCard";
 import Link from "next/link";
 
-// Force dynamic rendering to handle search params
-export const dynamic = 'force-dynamic';
+// Revalidate every hour
+export const revalidate = 3600;
 
-async function getProducts(categorySlug?: string) {
-    let query = `*[_type == "product"]`;
-
-    if (categorySlug) {
-        query += `[references(*[_type == "category" && slug.current == "${categorySlug}"]._id)]`;
-    }
-
-    query += `{
+async function getAllProducts() {
+    const query = `*[_type == "product"]{
     name,
     slug,
     price,
@@ -40,23 +34,14 @@ async function getCategories() {
     }
 }
 
-export default async function CollectionPage({
-    searchParams,
-}: {
-    searchParams: Promise<{ category?: string }>;
-}) {
-    const { category } = await searchParams;
-    const categorySlug = category;
-
-    const products = await getProducts(categorySlug);
+export default async function CollectionPage() {
+    const products = await getAllProducts();
     const categories = await getCategories();
 
     return (
         <div className="container mx-auto px-6 py-12">
             <h1 className="text-4xl font-serif font-bold mb-8 text-center">
-                {categorySlug
-                    ? `Collezione ${categories.find((c: any) => c.slug.current === categorySlug)?.title || categorySlug}`
-                    : "Tutta la Collezione"}
+                Tutta la Collezione
             </h1>
 
             <div className="flex flex-col md:flex-row gap-12">
@@ -68,7 +53,7 @@ export default async function CollectionPage({
                             <li>
                                 <Link
                                     href="/collezione"
-                                    className={`block hover:text-primary transition-colors ${!categorySlug ? 'font-bold text-primary' : 'text-gray-500'}`}
+                                    className="block font-bold text-primary transition-colors"
                                 >
                                     Tutti i prodotti
                                 </Link>
@@ -76,8 +61,8 @@ export default async function CollectionPage({
                             {categories.map((category: any) => (
                                 <li key={category.slug.current}>
                                     <Link
-                                        href={`/collezione?category=${category.slug.current}`}
-                                        className={`block hover:text-primary transition-colors ${categorySlug === category.slug.current ? 'font-bold text-primary' : 'text-gray-500'}`}
+                                        href={`/collezione/categoria/${category.slug.current}`}
+                                        className="block text-gray-500 hover:text-primary transition-colors"
                                     >
                                         {category.title}
                                     </Link>
@@ -91,12 +76,12 @@ export default async function CollectionPage({
                 <div className="flex-1">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                         {products.length > 0 ? (
-                            products.map((product: any) => (
-                                <ProductCard key={product.slug.current} product={product} />
+                            products.map((product: any, index: number) => (
+                                <ProductCard key={product.slug.current} product={product} priority={index < 4} />
                             ))
                         ) : (
                             <div className="col-span-full text-center py-20 bg-gray-50 rounded-lg">
-                                <p className="text-gray-500">Nessun prodotto trovato in questa categoria.</p>
+                                <p className="text-gray-500">Nessun prodotto trovato.</p>
                             </div>
                         )}
                     </div>
