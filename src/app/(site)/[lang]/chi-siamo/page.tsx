@@ -3,6 +3,7 @@ import { client } from "@/sanity/lib/client";
 import { aboutQuery } from "@/sanity/lib/queries";
 import { urlForImage } from "@/sanity/lib/image";
 import { PortableText } from "@portabletext/react";
+import FadeInImage from "@/components/ui/FadeInImage";
 
 export default async function AboutPage() {
     const data = await client.fetch(aboutQuery);
@@ -14,13 +15,12 @@ export default async function AboutPage() {
                 <div className="absolute inset-0 bg-black/50 z-10" />
                 <div className="absolute inset-0 z-0">
                     {data?.heroImage ? (
-                        <Image
+                        <FadeInImage
                             src={urlForImage(data.heroImage).url()}
                             alt="About Hero"
                             fill
-                            className="object-cover opacity-0 animate-fade-in"
+                            className="object-cover"
                             priority
-                            onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
                         />
                     ) : (
                         <div className="w-full h-full bg-gray-800" />
@@ -57,12 +57,11 @@ export default async function AboutPage() {
                     </div>
                     <div className="relative aspect-square bg-gray-100 rounded-lg overflow-hidden">
                         {data?.storyImage ? (
-                            <Image
+                            <FadeInImage
                                 src={urlForImage(data.storyImage).url()}
                                 alt="Story Image"
                                 fill
-                                className="object-cover opacity-0 transition-opacity duration-500"
-                                onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
+                                className="object-cover"
                             />
                         ) : (
                             <div className="w-full h-full flex items-center justify-center text-gray-400 bg-gray-200">
